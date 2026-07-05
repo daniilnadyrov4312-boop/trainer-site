@@ -1,0 +1,9 @@
+# системное
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# бэкапы/черновики
+*.bak
+*.bak*
+*.tmp
