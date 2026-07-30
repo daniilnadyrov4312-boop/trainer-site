@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Физиология — Тренажёр</title>
+<link rel="stylesheet" href="assets/styles.css?v=2.0.1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫀</text></svg>">
+</head>
+<body>
+<a class="skip" href="#app">К содержимому</a>
+<header class="site-header" id="hdr"></header>
+<main>
+  <div id="chrome"></div>
+  <div id="app"></div>
+</main>
+
+<script src="physio_match.js"></script>
+<script src="physio_seq.js"></script>
+<script src="assets/core.js?v=2.0.1"></script>
+<script src="assets/screens.js?v=2.0.1"></script>
+<script src="assets/subject.js?v=2.0.1"></script>
+<script>
+T.startSubject({
+  ico: "🫀",
+  title: "Физиология",
+  tasks: [
+    { id: "match", kind: "match", ico: "🔗",
+      title: "Соответствия",
+      sub: "Сопоставь столбцы. Запоминание, «вперемешку» и тренировка.",
+      unit: "заданий", statKey: "physio-match",
+      data: () => window.PHYSIO_MATCH || [] },
+
+    { id: "seq", kind: "seq", ico: "🔢",
+      title: "Последовательности",
+      sub: "Расставь этапы в правильном порядке.",
+      unit: "заданий", statKey: "physio-seq",
+      data: () => window.PHYSIO_SEQ || [] },
+  ],
+});
+</script>
+</body>
+</html>

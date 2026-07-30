@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Патофизиология — Тренажёр</title>
+<link rel="stylesheet" href="assets/styles.css?v=2.0.1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+<body>
+<a class="skip" href="#app">К содержимому</a>
+<header class="site-header" id="hdr"></header>
+<main>
+  <div id="chrome"></div>
+  <div id="app"></div>
+</main>
+
+<script src="patfiz.js"></script>
+<script src="patfiz_etalon.js"></script>
+<script src="patfiz_task2.js"></script>
+<script src="patfiz_task3.js"></script>
+<script src="patfiz_task4.js"></script>
+<script src="patfiz_cases.js"></script>
+<script src="assets/core.js?v=2.0.1"></script>
+<script src="assets/screens.js?v=2.0.1"></script>
+<script src="assets/subject.js?v=2.0.1"></script>
+<script>
+(function () {
+  // Мягкий клиентский заслон: скрывает предмет от случайного захода.
+  // Это НЕ защита данных — файлы датасетов отдаются открыто.
+  const PASS = "patfiz25";
+  const KEY = "patfiz_ok";
+  const { $, renderHeader, store } = T;
+
+  function unlocked() { return store.get(KEY, false) === true; }
+
+  function askPassword() {
+    renderHeader({ back: "index.html", backLabel: "Предметы", title: "🧪 Патофизиология" });
+    $("#app").innerHTML = `
+      <div class="hero"><h1>🧪 Патофизиология</h1><p>Предмет закрыт паролем</p></div>
+      <form class="modal" style="margin:var(--s-6) auto 0" id="pass-form">
+        <h3>Введи пароль</h3>
+        <p class="hint">Пароль выдаёт автор тренажёра.</p>
+        <label class="sr-only" for="pass">Пароль</label>
+        <input id="pass" type="password" autocomplete="current-password" style="width:100%;margin:var(--s-3) 0">
+        <p class="result result--bad" id="pass-err" role="alert" hidden>Неверный пароль</p>
+        <div class="bar" style="margin-top:var(--s-3)">
+          <button class="btn btn--primary" type="submit">Открыть</button>
+          <a class="btn" href="index.html">← К предметам</a>
+        </div>
+      </form>`;
+    $("#pass").focus();
+    $("#pass-form").onsubmit = (e) => {
+      e.preventDefault();
+      if ($("#pass").value === PASS) { store.set(KEY, true); location.reload(); }
+      else { $("#pass-err").hidden = false; $("#pass").select(); }
+    };
+  }
+
+  if (!unlocked()) return askPassword();
+
+  T.startSubject({
+    ico: "🧪",
+    title: "Патофизиология",
+    tasks: [
+      { id: "t1", kind: "qa", ico: "📖",
+        title: "Задание 1 · Контрольные вопросы",
+        sub: "Нозология: вопросы с развёрнутыми ответами.",
+        unit: "вопросов", statKey: "patfiz-1",
+        data: () => window.PATFIZ || [] },
+
+      { id: "t1e", kind: "qa", ico: "✅",
+        title: "Задание 1 · Эталоны",
+        sub: "Короткие эталонные ответы для заучивания.",
+        unit: "вопросов", statKey: "patfiz-1e",
+        data: () => window.PATFIZ_ETALON || [] },
+
+      { id: "t2", kind: "qa", ico: "📚",
+        title: "Задание 2 · Контрольные вопросы",
+        sub: "Вопросы №5–44 с развёрнутыми ответами.",
+        unit: "вопросов", statKey: "patfiz-2",
+        data: () => window.PATFIZ_TASK2 || [] },
+
+      { id: "t3", kind: "qa", ico: "🫀",
+        title: "Задание 3 · Частная патофизиология",
+        sub: "Системы органов: кровь, ССС, дыхание, ЖКТ, печень, почки, эндокринная.",
+        unit: "вопросов", statKey: "patfiz-3",
+        data: () => window.PATFIZ_TASK3 || [] },
+
+      { id: "t4", kind: "qa", ico: "🦷",
+        title: "Задание 4 · Стоматологические проявления",
+        sub: "Проявления системной патологии в полости рта и особенности ЧЛО.",
+        unit: "вопросов", statKey: "patfiz-4",
+        data: () => window.PATFIZ_TASK4 || [] },
+
+      { id: "t5", kind: "qa", ico: "🩺",
+        title: "Задание 5 · Ситуационные задачи",
+        sub: "Условие задачи и две пары «вопрос → ответ».",
+        unit: "задач", statKey: "patfiz-5",
+        noun: "Задача", cardHint: "Разбери задачу в голове",
+        answerLabel: "Вопросы и ответы",
+        data: () => window.PATFIZ_CASES || [] },
+    ],
+  });
+})();
+</script>
+</body>
+</html>

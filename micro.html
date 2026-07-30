@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Микробиология — Тренажёр</title>
+<link rel="stylesheet" href="assets/styles.css?v=2.0.1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧫</text></svg>">
+</head>
+<body>
+<a class="skip" href="#app">К содержимому</a>
+<header class="site-header" id="hdr"></header>
+<main>
+  <div id="chrome"></div>
+  <div id="app"></div>
+</main>
+
+<script src="data.js"></script>
+<script src="questions.js"></script>
+<script src="assets/core.js?v=2.0.1"></script>
+<script src="assets/screens.js?v=2.0.1"></script>
+<script src="assets/subject.js?v=2.0.1"></script>
+<script>
+T.startSubject({
+  ico: "🧫",
+  title: "Микробиология",
+  tasks: [
+    { id: "match", kind: "match", ico: "🔗",
+      title: "Задание 1 — Соответствия",
+      sub: "Сопоставь столбцы. Запоминание, «вперемешку» и тренировка (перетаскиванием или цифрами).",
+      unit: "билетов", statKey: "micro-match",
+      data: () => window.TICKETS || [],
+      photo: (t) => {
+        const n = (String(t.num).match(/\d+/) || [""])[0];
+        return n ? `фото таблиц/Рисунок${n}.png` : "";
+      } },
+
+    { id: "seq", kind: "seq", ico: "🔢",
+      title: "Задание 2 — Последовательности",
+      sub: "Расставь шаги в правильном порядке.",
+      unit: "наборов", statKey: "micro-seq",
+      data: () => window.SEQUENCES || [] },
+
+    { id: "q3", kind: "qa", ico: "📖",
+      title: "Задание 3 — Теория",
+      sub: "Общая микробиология. Чтение, карточки, экзамен.",
+      unit: "вопросов", statKey: "micro-q3",
+      data: () => (window.QUESTIONS || []).filter((q) => q.task === 3) },
+
+    { id: "q4", kind: "qa", ico: "🧠",
+      title: "Задание 4 — Теория",
+      sub: "Иммунология и генетика. Чтение, карточки, экзамен.",
+      unit: "вопросов", statKey: "micro-q4",
+      data: () => (window.QUESTIONS || []).filter((q) => q.task === 4) },
+  ],
+});
+</script>
+</body>
+</html>
