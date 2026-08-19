@@ -6,7 +6,7 @@
 <meta name="description" content="Тренажёр к экзамену: микробиология, патанатомия, физиология, патофизиология. Карточки, соответствия, ситуационные задачи, режим экзамена.">
 <meta name="color-scheme" content="dark light">
 <title>Тренажёр к экзамену</title>
-<link rel="stylesheet" href="assets/styles.css?v=2.0.1">
+<link rel="stylesheet" href="assets/styles.css?v=2.0.2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 </head>
 <body>
@@ -17,14 +17,14 @@
   <div id="app"></div>
 </main>
 
-<script src="assets/core.js?v=2.0.1"></script>
+<script src="assets/core.js?v=2.0.2"></script>
 <script>
 (function () {
   const { esc, $, renderHeader, examStats } = T;
 
   const SUBJECTS = [
     { id: "micro",  href: "micro.html",  ico: "🧫", title: "Микробиология",
-      sub: "Соответствия, последовательности, теория.", tasks: 4 },
+      sub: "Соответствия, последовательности, теория, ситуационные задачи.", tasks: 5 },
     { id: "patan",  href: "patan.html",  ico: "🔬", title: "Патанатомия",
       sub: "Соответствия, ситуационные задачи, определения, препараты.", tasks: 4 },
     { id: "physio", href: "physio.html", ico: "🫀", title: "Физиология",

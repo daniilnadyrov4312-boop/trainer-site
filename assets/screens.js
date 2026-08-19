@@ -477,9 +477,18 @@ const QA = {
   },
 
   body(q, task) {
-    const cond = q.prompt
-      ? `<h4 class="qh">${esc(task.promptLabel || "Условие")}:</h4><div class="answer">${md2html(q.prompt)}</div>`
+    // картинка у ситуационной задачи — часть условия, а не ответа:
+    // показываем её вместе с условием, до того как ответ открыт
+    const pics = (q.images || []).length
+      ? `<div class="prepimgs">${q.images.map((src) =>
+          `<a href="${esc(prepSrc(src))}" target="_blank" rel="noopener">
+             <img src="${esc(prepSrc(src))}" loading="lazy"
+                  alt="Иллюстрация к заданию «${esc(task.title)}», № ${esc(q.num)}"></a>`).join("")}</div>`
       : "";
+    const label = esc(task.promptLabel || "Условие");
+    const cond = q.prompt
+      ? `<h4 class="qh">${label}:</h4><div class="answer">${md2html(q.prompt)}</div>${pics}`
+      : (pics ? `<h4 class="qh">${label}:</h4>${pics}` : "");
     const ans = `<h4 class="qh">${esc(task.answerLabel || "Ответ")}:</h4>
                  <div class="answer">${md2html(q.answer || "— нет ответа —")}</div>`;
     return { cond, ans };
@@ -536,7 +545,7 @@ const QA = {
 /* ==========================================================================
    ТИП 4 — PREP (макро/микропрепараты)
    ========================================================================== */
-const ASSET_VER = 2;
+const ASSET_VER = 3;
 const prepSrc = (src) => src + (src.indexOf("?") < 0 ? "?v=" + ASSET_VER : "");
 
 const Prep = {

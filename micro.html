@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Микробиология — Тренажёр</title>
-<link rel="stylesheet" href="assets/styles.css?v=2.0.1">
+<link rel="stylesheet" href="assets/styles.css?v=2.0.2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧫</text></svg>">
 </head>
 <body>
@@ -18,9 +18,10 @@
 
 <script src="data/data.js"></script>
 <script src="data/questions.js"></script>
-<script src="assets/core.js?v=2.0.1"></script>
-<script src="assets/screens.js?v=2.0.1"></script>
-<script src="assets/subject.js?v=2.0.1"></script>
+<script src="data/micro_cases.js"></script>
+<script src="assets/core.js?v=2.0.2"></script>
+<script src="assets/screens.js?v=2.0.2"></script>
+<script src="assets/subject.js?v=2.0.2"></script>
 <script>
 T.startSubject({
   ico: "🧫",
@@ -32,6 +33,9 @@ T.startSubject({
       unit: "билетов", statKey: "micro-match",
       data: () => window.TICKETS || [],
       photo: (t) => {
+        // сканы таблиц есть только у исходного набора; у добора из билетов 2026
+        // своих картинок нет, а номер совпал бы с чужим рисунком
+        if (t.src === "билеты-2026") return "";
         const n = (String(t.num).match(/\d+/) || [""])[0];
         return n ? `фото таблиц/Рисунок${n}.png` : "";
       } },
@@ -53,6 +57,15 @@ T.startSubject({
       sub: "Иммунология и генетика. Чтение, карточки, экзамен.",
       unit: "вопросов", statKey: "micro-q4",
       data: () => (window.QUESTIONS || []).filter((q) => q.task === 4) },
+
+    { id: "cases", kind: "qa", ico: "🩺",
+      title: "Задание 5 — Ситуационные задачи",
+      sub: "Клинический случай с микрофото и разбором по вопросам.",
+      unit: "задач", statKey: "micro-cases",
+      noun: "Задача", showTitle: false,
+      cardHint: "Разбери случай в голове",
+      promptLabel: "Условие", answerLabel: "Вопросы и ответы",
+      data: () => window.MICRO_CASES || [] },
   ],
 });
 </script>
